@@ -120,14 +120,34 @@
     font-weight: 500;
     margin-bottom: 1px;
   }
-  .portrait img {
-    display: block;
-    width: min(100%, 150px);
-    height: auto;
+  .avatar-wrap {
+    position: relative;
+    width: min(100%, 176px);
     margin-inline: auto;
-    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    isolation: isolate;
+  }
+  .avatar-wrap img {
+    width: 76%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 1px #b1c7f5, 0 3px 13px #13347b12;
+  }
+  .contours {
+    position: absolute;
+    z-index: -1;
+    width: 115%;
+    height: 115%;
+    color: #3369eb;
+    opacity: .63;
+    transition: transform .4s ease;
   }
   @media (prefers-reduced-motion: no-preference) {
+    .avatar-wrap:hover .contours { transform: rotate(12deg) scale(1.04); }
     html { scroll-behavior: smooth; }
   }
 
@@ -294,7 +314,7 @@
       padding-block: 17px;
     }
     .profile h1 { font-size: 1.85rem; gap: 9px; align-self: end; flex-wrap: wrap; }
-    .portrait img { width: 90px; }
+    .avatar-wrap { width: 90px; }
     .portrait figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; }
     .portrait .role { font-size: 13px; }
     .name-cn { font-size: .96rem; }
@@ -315,7 +335,7 @@
     nav ul li a { padding: 11px 3px; font-size: 12px; }
   }
   @media (max-width: 360px) {
-    .portrait img { width: 76px; }
+    .avatar-wrap { width: 76px; }
     .profile h1 { font-size: 1.65rem; }
     nav ul li a { font-size: 11px; padding-inline: 1px; }
   }
@@ -350,7 +370,17 @@
       </a>
     </div>
     <figure class="portrait">
-      <img src="fig/people/fig.jpg?v=cartoon" alt="Yutong Li’s cartoon avatar" width="150" height="150">
+      <div class="avatar-wrap">
+        <svg class="contours" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true">
+          <defs><path id="orbit" d="M110 17 C145 18 154 38 178 52 S208 101 190 139 S156 207 111 198 S60 179 37 156 S9 103 31 80 S58 16 110 17Z"/></defs>
+          <use href="#orbit" transform="rotate(-16 110 110)"/>
+          <use href="#orbit" transform="rotate(0 110 110)"/>
+          <use href="#orbit" transform="rotate(16 110 110)"/>
+          <use href="#orbit" transform="rotate(32 110 110)"/>
+          <use href="#orbit" transform="rotate(48 110 110)"/>
+        </svg>
+        <img src="fig/people/fig.jpg?v=shinchan" alt="Yutong Li’s avatar" width="150" height="150">
+      </div>
       <figcaption>
         <span class="role">Master Student</span>
         East China Normal University
